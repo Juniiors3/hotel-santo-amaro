@@ -25,20 +25,18 @@ A arquitetura do banco de dados e da API foi construída seguindo as melhores pr
 
 ## 📦 Opções de Hospedagem e Publicação
 
-A aplicação é 100% estática (HTML5, CSS3, JS) e não precisa de servidor Node.js ou PHP para rodar. Você pode escolher qualquer uma das opções abaixo:
+O site público é desenvolvido em React 19 com Vite/Astryx. O build gera arquivos estáticos em `dist/`; Node.js/npm são necessários para compilar, mas não para servir a saída. O painel administrativo permanece estático.
 
 ### Opção 1: Vercel (Recomendada — Grátis e com SSL automático)
-1. Acesse [vercel.com](https://vercel.com) e crie uma conta (com GitHub ou e-mail).
-2. Clique em **Add New Project**.
-3. Se o código estiver no GitHub, importe o repositório. Ou instale o CLI (`npm i -g vercel`) e execute `vercel` na pasta do projeto.
-4. O arquivo `vercel.json` incluído já configura cabeçalhos de segurança e cache automaticamente.
-5. Em segundos, seu site estará no ar com HTTPS e CDN mundial.
+1. Importe o repositório em **Add New Project** ou use o CLI `vercel` na pasta do projeto.
+2. O `vercel.json` configura o build (`npm run build`), a saída `dist` e cabeçalhos de segurança.
+3. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` nas variáveis do projeto se quiser registrar pedidos no Supabase. Use somente a chave pública/publishable.
+4. A publicação entrega o site compilado em `dist/` com HTTPS e CDN.
 
-### Opção 2: Netlify (Arrastar e Soltar — 30 segundos)
-1. Acesse [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Arraste a pasta do projeto (ou o arquivo ZIP gerado) diretamente na janela do navegador.
-3. O arquivo `netlify.toml` já aplicará as configurações ideais de segurança.
-4. O site estará online imediatamente com link provisório e opção de configurar seu domínio próprio.
+### Opção 2: Netlify
+1. Conecte o repositório ao Netlify para executar o comando de build configurado em `netlify.toml` (`npm run build`, saída `dist`). Não publique a pasta fonte como se fosse a saída pronta.
+2. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Site configuration → Environment variables** se quiser gravar consultas no Supabase. Use apenas a chave pública/publishable.
+3. O `netlify.toml` mantém os cabeçalhos de segurança e define cache dos assets compilados.
 
 ### Opção 3: Hospedagem Tradicional (cPanel / Hostinger / Locaweb / Apache)
 1. Acesse o **Gerenciador de Arquivos** da sua hospedagem.
@@ -53,11 +51,11 @@ A aplicação é 100% estática (HTML5, CSS3, JS) e não precisa de servidor Nod
 4. O arquivo `.htaccess` protegerá arquivos de configuração, ativará compressão GZIP e cabeçalhos de proteção contra cliques indevidos (clickjacking/nosniff).
 
 ### Opção 4: Servidor VPS Próprio / Docker
-Se você gerencia uma VPS (Ubuntu/Debian) com Docker:
+Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` como argumentos de build apenas se quiser gravar consultas; use a chave pública/publishable. Em seguida:
 ```bash
 docker compose up -d --build
 ```
-O site responderá na porta configurada (padrão `8080`), com Nginx Alpine de alta performance e baixo consumo de memória (~10MB RAM).
+O Dockerfile instala dependências, compila o React/Vite e serve o conteúdo de `dist/` via Nginx na porta `8080`.
 
 ---
 
