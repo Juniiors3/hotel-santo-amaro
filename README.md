@@ -17,8 +17,8 @@ Site institucional e de reservas para o **Hotel Santo Amaro**, desenvolvido com 
   - Registro de solicitações no Supabase via Edge Function.
   - Botão flutuante de atendimento via WhatsApp sempre visível.
   - Botão direto para traçar rota e abrir o local no Google Maps.
-- **100% Responsivo:** Perfeita adaptação para celulares, tablets e telas de computador.
-- **Zero Dependências Pesadas:** Desenvolvido em HTML5 semântico, CSS3 moderno e Vanilla JavaScript ultrarrápido.
+- **100% Responsivo:** Adaptação para celulares, tablets e telas de computador.
+- **Frontend:** React 19 e Vite, com componentes Astryx e tema Neutral; os estilos específicos da identidade do hotel complementam os componentes do design system.
 
 ---
 
@@ -53,24 +53,27 @@ As únicas informações verificadas a partir do link fornecido são o nome do e
 ## ⚙️ Como Personalizar
 
 ### 1. Alterar o número de WhatsApp
-No arquivo `script.js`, altere a linha 8:
-```javascript
-const HOTEL_WHATSAPP_NUMBER = '5575999999999'; // Insira o número com DDD e 55
-```
-E no `index.html`, substitua as ocorrências de `5575999999999` pelo seu número oficial.
+No componente `src/App.jsx`, altere a constante `PHONE` para o número oficial com DDI e DDD (somente números). Confira também os links de recuperação de senha em `public/admin.html`.
 
 ### 2. Fotos e Imagens
-As imagens utilizadas atualmente são de alta resolução via Unsplash (temática de hotelaria, quartos acolhedores e café da manhã). Para utilizar fotos reais do Hotel Santo Amaro, basta colocar os arquivos na pasta e alterar as tags `src="..."` no `index.html`.
+As imagens de demonstração usam URLs do Unsplash no componente `src/App.jsx`. Para usar fotos reais do hotel, atualize os endereços das imagens neste arquivo.
 
 ---
 
 ## 🚀 Como Executar Localmente
 
-Basta abrir o arquivo `index.html` em qualquer navegador web, ou usar um servidor local simples:
+Requer Node.js 20.19+ ou 22.12+ e npm. O site público usa React 19, Vite e componentes Astryx; o painel administrativo continua como uma página estática independente.
 
 ```bash
-# Com Python 3:
-cd "D:\IA - OMNIROUTE\hotel santo amaro"
-python -m http.server 8000
+npm install
+npm run dev
 ```
-Depois acesse `http://localhost:8000` no seu navegador.
+
+Abra o endereço local mostrado pelo Vite. Para compilar a versão de produção:
+
+```bash
+npm run build
+npm run preview
+```
+
+A saída pronta para deploy fica em `dist/`. Para registrar pedidos no Supabase, configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente de build. A chave deve ser a chave pública/publishable, nunca uma secret/service-role key. Sem estas variáveis, a consulta ainda abre o WhatsApp, mas não é gravada no painel.

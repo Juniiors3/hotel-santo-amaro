@@ -7,3 +7,5 @@ v.1/
 *.zip
 dist/
 build/
+node_modules/
+src-legacy-*
